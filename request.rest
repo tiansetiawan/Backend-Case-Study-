@@ -1,0 +1,287 @@
+@baseUrl = http://localhost:8000
+@contentType = application/json
+
+### 🏠 1. ROOT ENDPOINT - Basic API Check
+GET {{baseUrl}}/
+
+### 🔍 2. HEALTH CHECK - Service Status
+GET {{baseUrl}}/api/monitor/health
+
+### 🚀 3. START MONITORING - Case 1: indomilk & susu
+POST {{baseUrl}}/api/monitor/indomilk/susu
+Content-Type: {{contentType}}
+
+### 🚀 4. START MONITORING - Case 2: nestle & milk  
+POST {{baseUrl}}/api/monitor/nestle/milk
+Content-Type: {{contentType}}
+
+### 🚀 5. START MONITORING - Case 3: coca-cola & minuman
+POST {{baseUrl}}/api/monitor/coca-cola/minuman
+Content-Type: {{contentType}}
+
+### 📊 6. GET RESULTS - Case 1: indomilk & susu
+GET {{baseUrl}}/api/monitor/indomilk/susu
+
+### 📊 7. GET RESULTS - Case 2: nestle & milk
+GET {{baseUrl}}/api/monitor/nestle/milk
+
+### 📊 8. GET RESULTS - Case 3: coca-cola & minuman  
+GET {{baseUrl}}/api/monitor/coca-cola/minuman
+
+### 📊 9. GET RESULTS WITH PAGINATION
+GET {{baseUrl}}/api/monitor/indomilk/susu?page=1&limit=10
+
+### 🧪 10. TEST FILTER SERVICE - Simple Case
+POST {{baseUrl}}/api/monitor/test/filter
+Content-Type: {{contentType}}
+
+{
+  "brand": "indomilk",
+  "keyword": "susu",
+  "posts": [
+    {
+      "id": "post_1",
+      "platform": "instagram",
+      "caption": "I love indomilk susu products! Best quality ever.",
+      "comments": [],
+      "createdTime": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": "post_2", 
+      "platform": "tiktok",
+      "caption": "Just regular milk review",
+      "comments": [
+        {
+          "id": "comment_1",
+          "text": "You should try INDOMILK susu instead, it's better!",
+          "author": "food_reviewer",
+          "createdTime": "2024-01-15T11:00:00Z"
+        }
+      ],
+      "createdTime": "2024-01-15T11:00:00Z"
+    },
+    {
+      "id": "post_3",
+      "platform": "instagram", 
+      "caption": "Beautiful sunset today 🌅",
+      "comments": [],
+      "createdTime": "2024-01-15T12:00:00Z"
+    }
+  ]
+}
+
+### 🧪 11. TEST FILTER SERVICE - Complex Case with Diacritics
+POST {{baseUrl}}/api/monitor/test/filter
+Content-Type: {{contentType}}
+
+{
+  "brand": "café",
+  "keyword": "kopi",
+  "posts": [
+    {
+      "id": "post_c1",
+      "platform": "instagram",
+      "caption": "Visiting Café Aroma for their special KOPI! ☕",
+      "comments": [],
+      "createdTime": "2024-01-16T08:00:00Z"
+    },
+    {
+      "id": "post_c2",
+      "platform": "tiktok", 
+      "caption": "Coffee shop tour",
+      "videoTitle": "Best CAFÉ in town for KÓPI lovers!",
+      "comments": [
+        {
+          "id": "comment_c1",
+          "text": "This café has amazing kopi selection",
+          "author": "coffee_lover",
+          "createdTime": "2024-01-16T09:00:00Z"
+        }
+      ],
+      "createdTime": "2024-01-16T09:00:00Z"
+    },
+    {
+      "id": "post_c3",
+      "platform": "instagram",
+      "caption": "Just tea today, no coffee",
+      "comments": [],
+      "createdTime": "2024-01-16T10:00:00Z"
+    }
+  ]
+}
+
+### 🧪 12. TEST FILTER SERVICE - No Match Case
+POST {{baseUrl}}/api/monitor/test/filter  
+Content-Type: {{contentType}}
+
+{
+  "brand": "apple",
+  "keyword": "iphone",
+  "posts": [
+    {
+      "id": "post_n1",
+      "platform": "instagram",
+      "caption": "Beautiful day at the beach 🏖️",
+      "comments": [],
+      "createdTime": "2024-01-17T10:00:00Z"
+    },
+    {
+      "id": "post_n2",
+      "platform": "tiktok",
+      "caption": "Cooking tutorial today",
+      "comments": [
+        {
+          "id": "comment_n1", 
+          "text": "Great recipe! Thanks for sharing",
+          "author": "cooking_enthusiast",
+          "createdTime": "2024-01-17T11:00:00Z"
+        }
+      ],
+      "createdTime": "2024-01-17T11:00:00Z"
+    }
+  ]
+}
+
+### 🔄 13. BATCH MONITORING - Multiple Brands/Keywords
+POST {{baseUrl}}/api/monitor/samsung/phone
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/samsung/galaxy
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/samsung/android
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/apple/iphone
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/apple/macbook
+Content-Type: {{contentType}}
+
+### 📈 14. GET BATCH RESULTS
+GET {{baseUrl}}/api/monitor/samsung/phone
+
+###
+
+GET {{baseUrl}}/api/monitor/samsung/galaxy
+
+###
+
+GET {{baseUrl}}/api/monitor/samsung/android
+
+###
+
+GET {{baseUrl}}/api/monitor/apple/iphone
+
+###
+
+GET {{baseUrl}}/api/monitor/apple/macbook
+
+### ⚡ 15. PERFORMANCE TEST - Multiple Rapid Requests
+# Test 1
+POST {{baseUrl}}/api/monitor/test/performance
+Content-Type: {{contentType}}
+
+###
+
+# Test 2  
+POST {{baseUrl}}/api/monitor/test/performance
+Content-Type: {{contentType}}
+
+###
+
+# Test 3
+POST {{baseUrl}}/api/monitor/test/performance
+Content-Type: {{contentType}}
+
+### ❌ 16. ERROR CASES - Invalid Brand/Keyword
+POST {{baseUrl}}/api/monitor//susu
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/indomilk/
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor//  
+Content-Type: {{contentType}}
+
+### 📋 17. SUMMARY - Get All Active Monitoring
+# Note: Ini akan return semua monitoring yang aktif
+GET {{baseUrl}}/api/monitor/health
+
+### 🎯 18. STRESS TEST - High Volume Keywords
+POST {{baseUrl}}/api/monitor/nike/shoes
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/adidas/shoes  
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/puma/shoes
+Content-Type: {{contentType}}
+
+###
+
+POST {{baseUrl}}/api/monitor/newbalance/shoes
+Content-Type: {{contentType}}
+
+####
+# Demo di terminal langsung
+curl -X POST http://localhost:8000/api/monitor/test/filter \
+  -H "Content-Type: application/json" \
+  -d '{
+    "brand": "tokopedia",
+    "keyword": "belanja", 
+    "posts": [
+      {
+        "id": "ig_001",
+        "platform": "instagram",
+        "caption": "Lagi belanja hemat di Tokopedia! Banyak diskon nih 🛍️",
+        "comments": [
+          {
+            "id": "c1",
+            "text": "Aku juga suka belanja di Tokopedia, lengkap banget",
+            "author": "user123",
+            "createdTime": "2024-01-15T10:00:00Z"
+          }
+        ],
+        "createdTime": "2024-01-15T10:00:00Z"
+      },
+      {
+        "id": "tt_001",
+        "platform": "tiktok", 
+        "caption": "Unboxing barang dari shopee",
+        "videoTitle": "Haul belanja online",
+        "comments": [],
+        "createdTime": "2024-01-15T11:00:00Z"
+      }
+    ]
+  }'
+
+### 🔍 19. VERIFY DATA IN DATABASE
+# Check if data is being stored in MySQL tables
+GET {{baseUrl}}/api/monitor/indomilk/susu?page=1&limit=100
+
+### 🧹 20. CLEANUP TEST - Reset/Refresh (Optional)
+# Untuk testing berulang, bisa add cleanup endpoint
+POST {{baseUrl}}/api/monitor/cleanup-test
+Content-Type: {{contentType}}
+
+{
+  "action": "reset_test_data"
+}
+
